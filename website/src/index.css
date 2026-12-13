@@ -1,0 +1,21 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Montserrat", "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --color-navy-brand: #0C3B5E;
+  --color-teal-deep: #08484D;
+  --color-teal-brand: #0B5D63;
+  --color-gold-brand: #B59449;
+  --color-gold-light: #E8D5A7;
+  --color-cream: #FAF9F6;
+}
+
+body {
+  font-family: var(--font-sans);
+}
+
+h1, h2, h3, .font-display, .font-serif {
+  font-family: var(--font-serif);
+  letter-spacing: -0.015em;
+}
