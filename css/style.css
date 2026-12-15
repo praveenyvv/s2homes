@@ -2560,3 +2560,195 @@ textarea.form-control-line { resize: vertical; min-height: 110px; }
   gap: 12px;
   margin-bottom: 36px;
 }
+
+/* ---------- All Projects at a Glance Pop-Up (Mobile + Laptop Responsive) ---------- */
+.ap-open-btn {
+  margin-top: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid #cbd5e1;
+  background: var(--color-white);
+  color: var(--color-navy);
+  font-family: var(--font-heading);
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 9px 18px;
+  border-radius: 999px;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(15, 42, 74, 0.06);
+  transition: all 0.25s ease;
+}
+.ap-open-btn:hover {
+  border-color: var(--color-navy);
+  background: var(--color-navy);
+  color: var(--color-white);
+}
+
+.ap-modal-dialog {
+  background: var(--color-white);
+  border-radius: var(--radius-lg);
+  width: min(980px, 95vw);
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 28px 65px rgba(0, 0, 0, 0.45);
+}
+.ap-modal-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 18px 24px 14px;
+  border-bottom: 1px solid #e2e8f0;
+  background: #f8fafc;
+}
+.ap-modal-eyebrow {
+  display: inline-block;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  color: var(--color-gold);
+}
+.ap-modal-head h4 {
+  margin: 2px 0 3px;
+  font-size: 1.25rem;
+  color: var(--color-navy);
+}
+.ap-modal-head p {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--color-text-muted);
+}
+.ap-modal-body {
+  padding: 18px 24px 24px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.ap-group-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+.hg-group-badge {
+  display: inline-flex;
+  align-items: center;
+  background: var(--color-gold);
+  color: var(--color-navy);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  padding: 4px 11px;
+  border-radius: 999px;
+}
+.ap-group-sub {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+.ap-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+.ap-item {
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--color-white);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.ap-item:hover {
+  transform: translateY(-2px);
+  border-color: var(--color-navy);
+  box-shadow: 0 10px 24px rgba(15, 42, 74, 0.1);
+}
+.ap-item-img {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: #f1f5f9;
+  overflow: hidden;
+}
+.ap-item-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.ap-item-badge {
+  position: absolute;
+  bottom: 8px;
+  left: 8px;
+  background: rgba(15, 42, 74, 0.88);
+  color: var(--color-white);
+  font-size: 0.64rem;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 999px;
+}
+.ap-item-info {
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+.ap-item-loc {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--color-gold);
+  margin-bottom: 2px;
+}
+.ap-item-info h5 {
+  margin: 0 0 3px;
+  font-size: 1rem;
+  color: var(--color-navy);
+}
+.ap-item-info p {
+  margin: 0 0 10px;
+  font-size: 0.74rem;
+  color: var(--color-text-muted);
+}
+.ap-item-links {
+  margin-top: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding-top: 8px;
+  border-top: 1px solid #f1f5f9;
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+.ap-item-preview { color: var(--color-navy); }
+.ap-item-detail {
+  color: var(--color-gold);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.ap-item-detail:hover { color: var(--color-navy); }
+
+@media (max-width: 767px) {
+  .ap-modal-dialog { width: 95vw; max-height: 88vh; }
+  .ap-modal-head { padding: 14px 16px 12px; }
+  .ap-modal-body { padding: 14px 16px 18px; gap: 16px; }
+  .ap-grid { grid-template-columns: 1fr; gap: 10px; }
+  .ap-item { flex-direction: row; align-items: stretch; }
+  .ap-item-img {
+    width: 104px;
+    min-width: 104px;
+    aspect-ratio: auto;
+    height: auto;
+  }
+  .ap-item-badge { display: none; }
+  .ap-item-info { padding: 10px 12px; }
+  .ap-item-info h5 { font-size: 0.94rem; }
+  .ap-item-info p { margin-bottom: 6px; font-size: 0.72rem; }
+}

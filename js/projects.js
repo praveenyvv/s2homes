@@ -841,6 +841,15 @@ function rhInitHomeShowcase() {
     secondaryCta.textContent = `Explore ${p.name}`;
   }
 
+  window.rhSelectHomeProject = (catId, projId) => {
+    activeCat = catId;
+    activeId = projId;
+    frameIndex = 0;
+    renderCategories();
+    renderProjectTabs();
+    renderProject();
+  };
+
   renderCategories();
   renderProjectTabs();
   renderProject();
@@ -950,8 +959,93 @@ function rhInitBrochureModal() {
   }
 }
 
+function rhInitAllProjectsPopup() {
+  const modal = document.getElementById("rh-all-projects-modal");
+  const body = document.getElementById("ap-modal-body");
+  if (!modal || !body) return;
+
+  body.innerHTML = RH_PROJECT_CATEGORIES.map(cat => {
+    const items = cat.projects.map(id => {
+      const p = RH_PROJECTS[id];
+      const meta = RH_HOME_SHOWCASE_META[id];
+      return `
+        <div class="ap-item" data-ap-cat="${cat.id}" data-ap-proj="${id}" role="button" tabindex="0">
+          <div class="ap-item-img">
+            <img src="${p.cardImage}" alt="${p.name}">
+            <span class="ap-item-badge">${meta.approval}</span>
+          </div>
+          <div class="ap-item-info">
+            <div class="ap-item-loc"><i class="bi bi-geo-alt-fill"></i> ${p.shortLocation}</div>
+            <h5>${p.name}</h5>
+            <p>${meta.plotSizes}</p>
+            <div class="ap-item-links">
+              <span class="ap-item-preview">Preview on Home <i class="bi bi-arrow-down-short"></i></span>
+              <a href="project-detail.html?project=${p.slug}" class="ap-item-detail" onclick="event.stopPropagation()">Details <i class="bi bi-arrow-right"></i></a>
+            </div>
+          </div>
+        </div>
+      `;
+    }).join("");
+    return `
+      <div class="ap-group">
+        <div class="ap-group-head">
+          <span class="hg-group-badge">${cat.label}</span>
+          <span class="ap-group-sub">${cat.projects.length} Projects</span>
+        </div>
+        <div class="ap-grid">${items}</div>
+      </div>
+    `;
+  }).join("");
+
+  const open = () => {
+    modal.classList.add("show");
+    modal.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+  };
+  const close = () => {
+    modal.classList.remove("show");
+    modal.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+    try { sessionStorage.setItem("rh_all_projects_seen", "1"); } catch {}
+  };
+
+  document.getElementById("ap-modal-close").addEventListener("click", close);
+  modal.addEventListener("click", (e) => { if (e.target === modal) close(); });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && modal.classList.contains("show")) close();
+  });
+
+  const triggerBtn = document.getElementById("open-all-projects-btn");
+  if (triggerBtn) triggerBtn.addEventListener("click", open);
+
+  body.querySelectorAll(".ap-item").forEach(card => {
+    const pick = () => {
+      const catId = card.dataset.apCat;
+      const projId = card.dataset.apProj;
+      close();
+      if (typeof window.rhSelectHomeProject === "function") {
+        window.rhSelectHomeProject(catId, projId);
+      }
+      const showcase = document.getElementById("home-projects-showcase");
+      if (showcase) showcase.scrollIntoView({ behavior: "smooth", block: "start" });
+      if (window.AOS) setTimeout(() => AOS.refreshHard(), 450);
+    };
+    card.addEventListener("click", pick);
+    card.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(); }
+    });
+  });
+
+  let seen = false;
+  try { seen = !!sessionStorage.getItem("rh_all_projects_seen"); } catch {}
+  if (!seen) {
+    setTimeout(open, 1400);
+  }
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   rhInitHomeShowcase();
+  rhInitAllProjectsPopup();
   rhInitVillaShowcase();
   rhInitZoomModal();
   rhInitBrochureModal();

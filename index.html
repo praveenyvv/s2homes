@@ -43,7 +43,7 @@
   <link rel="stylesheet" href="vendor/swiper/swiper-bundle.min.css">
 
   <!-- App CSS -->
-  <link rel="stylesheet" href="css/style.css?v=4">
+  <link rel="stylesheet" href="css/style.css?v=6">
   <link rel="preload" as="image" href="images/hero/entrance-arch.jpg">
   <link rel="stylesheet" href="css/responsive.css">
   <link rel="stylesheet" href="css/animations.css">
@@ -295,6 +295,7 @@
           <div class="eyebrow">Active HMDA &amp; DTCP Ventures</div>
           <h2 class="section-title">Current Projects by <em>S2 Homes</em></h2>
           <p class="section-sub">Explore our flagship developments across S2 Homes and Century Homes along Hyderabad's Shadnagar &amp; Kothur growth corridor.</p>
+          <button type="button" class="ap-open-btn" id="open-all-projects-btn"><i class="bi bi-grid-3x3-gap-fill"></i> View All Projects</button>
         </div>
         <div class="hp-controls-stack">
           <div class="hp-cat-tabs" id="home-category-tabs" role="tablist" aria-label="Select developer category"></div>
@@ -741,40 +742,20 @@
     </div>
   </section>
 
-  <!-- ===================== First-Time Welcome Popup ===================== -->
-  <div class="rh-popup-overlay" id="rh-popup-overlay">
-    <div class="rh-popup">
-      <div class="rh-popup-close"><i class="bi bi-x-lg"></i></div>
-
-      <div class="popup-form-wrap">
-        <div class="eyebrow">Welcome to S2 Homes</div>
-        <h3>Let's Find Your Perfect Property</h3>
-        <p class="popup-sub">Share a few details and our team will curate the right options for you.</p>
-        <form id="popup-form">
-          <input type="text" class="form-control-rh" placeholder="Full Name" required>
-<input type="email" class="form-control-rh" placeholder="Email Address" required>
-          <select class="form-control-rh" required aria-label="Interested Project">
-            <option value="" disabled selected>Interested Project</option>
-            <option>Silicon City</option>
-            <option>Dream City</option>
-            <option>Platinum Pride</option>
-            <option>Nature City</option>
-            <option>Brindavanam 1</option>
-            <option>Brindavanam 2</option>
-            <option>Not Sure Yet</option>
-          </select>
-          <div class="popup-actions">
-            <button type="submit" class="btn-rh btn-rh-primary"><span>Submit</span></button>
-          </div>
-        </form>
-        <div class="popup-skip">Skip for now</div>
+  <!-- ===================== All Projects at a Glance Pop-Up ===================== -->
+  <div class="rh-zoom-modal" id="rh-all-projects-modal" aria-hidden="true">
+    <div class="ap-modal-dialog">
+      <div class="ap-modal-head">
+        <div>
+          <span class="ap-modal-eyebrow">S2 Homes &amp; Century Homes</span>
+          <h4>Our Projects</h4>
+          <p>Select a project to explore.</p>
+        </div>
+        <button type="button" class="rh-zoom-close" id="ap-modal-close" aria-label="Close all projects popup">
+          <i class="bi bi-x-lg"></i>
+        </button>
       </div>
-
-      <div class="popup-thanks">
-        <div class="thanks-icon"><i class="bi bi-check2"></i></div>
-        <h3>Thank You!</h3>
-        <p class="popup-sub">Our property advisor will reach out to you shortly.</p>
-      </div>
+      <div class="ap-modal-body" id="ap-modal-body"></div>
     </div>
   </div>
   <button id="back-to-top" aria-label="Back to top"><i class="bi bi-arrow-up"></i></button>
@@ -856,7 +837,7 @@
   <script src="vendor/three/three.min.js"></script>
   
   <!-- App JS -->
-  <script src="js/projects.js?v=4"></script>
+  <script src="js/projects.js?v=6"></script>
   <script src="js/animations.js"></script>
   <script src="js/popup.js"></script>
   <script src="js/main.js"></script>
